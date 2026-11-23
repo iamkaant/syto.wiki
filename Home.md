@@ -1,1 +1,26 @@
-Welcome to the syto wiki!
+# Syto
+
+Syto helps with hit picking: it finds and scores the non-covalent interactions in a docked pose, flags clashes and strained torsions, and shows the published reference data for whatever atom you click. It can also learn from the grades you give and suggest which poses to look at next.
+
+There are two front ends over one engine, so both give the same answers:
+
+- **ChimeraX bundle** (`ChimeraX-Syto`), working alongside ViewDock.
+- **Web page** at <https://kyrylch.uk/syto/>. Nothing is uploaded; all the work happens in your browser tab.
+
+## Guides
+
+| | ChimeraX | Web |
+|---|---|---|
+| Handbook and interactions | [[Handbook in ChimeraX]] | [[Handbook on the web]] |
+| Active learning | [[Active learning in ChimeraX]] | [[Active learning on the web]] |
+
+## What you need
+
+- A receptor as a PDB file **with hydrogens**. Without them, hydrogen-bond angles cannot be measured.
+- Docked poses as mol2 (DOCK output works directly) or SDF, with explicit hydrogens.
+
+## Reading the results
+
+- **Quality** runs from 0 to 1 and says how close an interaction's geometry is to the published ideal. It is a ranking aid, not a free energy.
+- There is deliberately **no single score**. Read the interaction counts next to the clashes and the pose itself.
+- A torsion's cost comes from gas-phase QM scans. It is the intrinsic cost of the twist, not a verdict: a protein can pay a few kcal/mol for a better contact.

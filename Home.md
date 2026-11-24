@@ -1,6 +1,6 @@
 # Syto
 
-Syto helps with hit picking: it finds and scores the non-covalent interactions in a docked pose, flags clashes and strained torsions, and shows the published reference data for whatever atom you click. It can also learn from the grades you give and suggest which poses to look at next.
+Syto helps with hit picking: it finds and scores the non-covalent interactions in a docked pose, flags clashes, strained torsions and stranded hydrogen-bond donors, and shows the published reference data for whatever atom you click. It can also learn from the grades you give and suggest which poses to look at next.
 
 There are two front ends over one engine, so both give the same answers:
 
@@ -14,6 +14,12 @@ There are two front ends over one engine, so both give the same answers:
 | Handbook and interactions | [[Handbook in ChimeraX]] | [[Handbook on the web]] |
 | Active learning | [[Active learning in ChimeraX]] | [[Active learning on the web]] |
 
+## Getting help
+
+- **In ChimeraX:** choose **Help** in the context menu of either panel, or type `help hitpick` for the command reference. `help hitpick stranded` (or any other `hitpick` command) opens the page at that command.
+- **On the web:** these wiki pages are the manual.
+- **Problems:** open an issue at <https://github.com/iamkaant/syto/issues>.
+
 ## What you need
 
 - A receptor as a PDB file **with hydrogens**. Without them, hydrogen-bond angles cannot be measured.
@@ -23,4 +29,5 @@ There are two front ends over one engine, so both give the same answers:
 
 - **Quality** runs from 0 to 1 and says how close an interaction's geometry is to the published ideal. It is a ranking aid, not a free energy.
 - There is deliberately **no single score**. Read the interaction counts next to the clashes and the pose itself.
+- A **stranded** donor or acceptor is a buried N or O with no hydrogen-bond partner. It is a heuristic: check the geometry before believing it.
 - A torsion's cost comes from gas-phase QM scans. It is the intrinsic cost of the twist, not a verdict: a protein can pay a few kcal/mol for a better contact.

@@ -27,6 +27,8 @@ Grades come from ViewDock's own **Rating** column (good / maybe / bad), so there
 
 By default, grading moves straight on to the next suggestion.
 
+Choose **Help** in the panel's context menu for the built-in guide; `help hitpick learn train` (or any other `hitpick learn` command) opens the command reference.
+
 ## Choosing what to look at next
 
 | Strategy | Shows you |

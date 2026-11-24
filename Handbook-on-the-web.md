@@ -25,6 +25,12 @@ Interactions are coloured dashed lines labelled with distance and quality. The c
 
 In the right panel, **Current pose** lists every interaction with its quality bar and colour. Click a row to fly the camera to that interaction.
 
+## Stranded H-bond donors and acceptors
+
+A stranded atom is a buried N or O donor or acceptor with no hydrogen-bond partner. Each one is highlighted in magenta in the 3D view and listed in a warning card in the right panel; click a row to go to the atom.
+
+Two checkboxes in the **Shown** card control them: **Highlight stranded H-bond donors** (on by default) and **Highlight stranded H-bond acceptors** (off by default, because acceptors are flagged more often and more often harmlessly). Changing either one re-analyses the pose.
+
 ## Ask about an atom or a bond
 
 - **Click an atom:** the right panel shows its role and the handbook entries for it, with the basicity scale.
@@ -39,6 +45,8 @@ In the right panel, **Current pose** lists every interaction with its quality ba
 | Labels on the lines | Distance and quality on each line |
 | Colour key in the view | The legend in the corner |
 | Clashes | Red clash lines |
+| Highlight stranded H-bond donors | Mark buried donors with no partner (on by default) |
+| Highlight stranded H-bond acceptors | Mark buried acceptors with no partner (off by default) |
 | Pocket residues as sticks | Residues within 4.5 Å of the ligand |
 | Name the pocket residues | One label per residue |
 | Keep every pocket residue shown | Accumulate the pocket across poses instead of re-picking it for each one |

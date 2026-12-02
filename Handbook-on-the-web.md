@@ -6,8 +6,8 @@ To run it locally instead, clone the repository and run `python tools/serve_web.
 
 ## Load
 
-1. In the **Load** card, choose the receptor (PDB, with hydrogens) and the poses (mol2 or SDF).
-2. Press **Analyse**. The first pose is analysed and the view opens on the binding site.
+1. In the **Load** card, choose the receptor (PDB, with hydrogens) and the poses (mol2 or SDF, including V3000; format is detected from the file contents).
+2. Press **Analyse**. The first pose is analysed and the view opens on the binding site, showing pocket residues along with pocket-local waters, ions and cofactors.
 
 Step through poses with the ← → buttons, the arrow keys, or the pose list.
 
@@ -21,13 +21,13 @@ Drag the bars between the columns to resize them. Widths and display settings ar
 
 ## What gets drawn
 
-Interactions are coloured dashed lines labelled with distance and quality. The colour key in the corner of the view names the types on screen. π-stacking and cation–π lines run to the ring centroid, where the measurement was made. Clashes are red.
+Interactions are coloured dashed lines labelled with distance and quality: hydrogen bonds, charged hydrogen bonds, salt bridges, π-stacking, cation–π, halogen bonds, and metal coordination (coordinated metal ions are recognised as bonds rather than steric clashes). The colour key in the corner of the view names the types on screen. π-stacking and cation–π lines run to the ring centroid, where the measurement was made. Clashes are red.
 
-In the right panel, **Current pose** lists every interaction with its quality bar and colour. Click a row to fly the camera to that interaction.
+In the right panel, **Current pose** lists every interaction with its quality bar and colour, followed by warning cards for clashes, stranded H-bond atoms, rotatable-bond count/flexibility (>10 total or >5 consecutive; Veber *et al.*, 2002), and strained torsions. Click an interaction row to fly the camera to that contact.
 
 ## Stranded H-bond donors and acceptors
 
-A stranded atom is a buried N or O donor or acceptor with no hydrogen-bond partner. Each one is highlighted in magenta in the 3D view and listed in a warning card in the right panel; click a row to go to the atom.
+A stranded atom is a buried N or O donor or acceptor with no hydrogen-bond partner (using a 120° D–H···A angle cutoff matching H-bond detection) and no open direction where a water molecule could hydrogen-bond. Each one is highlighted in magenta in the 3D view and listed in a warning card in the right panel; click a row to go to the atom.
 
 Two checkboxes in the **Shown** card control them: **Highlight stranded H-bond donors** (on by default) and **Highlight stranded H-bond acceptors** (off by default, because acceptors are flagged more often and more often harmlessly). Changing either one re-analyses the pose.
 
